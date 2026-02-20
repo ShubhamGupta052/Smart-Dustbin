@@ -16,28 +16,45 @@ body {
   background: white;
   padding: 40px;
   border-radius: 20px;
-  width: 350px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  width: 360px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  animation: fadeIn 0.8s ease;
 }
 
 h1 {
-  margin-bottom: 20px;
+  margin-bottom: 25px;
   color: #333;
 }
 
+/* 🔵 Animated Circle */
 .circle {
-  width: 150px;
-  height: 150px;
+  width: 160px;
+  height: 160px;
   border-radius: 50%;
-  background: #2ecc71;
+  background: conic-gradient(#2ecc71 0deg, #e0e0e0 0deg);
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 20px auto;
+  margin: 25px auto;
+  position: relative;
+  transition: background 0.8s ease;
+}
+
+/* Inner white circle */
+.circle::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: white;
+  border-radius: 50%;
+}
+
+.circle span {
+  position: relative;
   font-size: 28px;
   font-weight: bold;
-  color: white;
-  transition: 0.5s ease;
+  color: #333;
 }
 
 h2 {
@@ -47,4 +64,16 @@ h2 {
 
 .status {
   font-weight: bold;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
