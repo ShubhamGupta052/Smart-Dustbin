@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap");
 
+/* ================= RESET ================= */
 * {
   margin: 0;
   padding: 0;
@@ -7,104 +8,113 @@
   font-family: "Inter", sans-serif;
 }
 
-/* Background */
+html {
+  font-size: 16px;
+}
+
+@media (max-width: 480px) {
+  html { font-size: 14px; }
+}
+
+@media (min-width: 1200px) {
+  html { font-size: 17px; }
+}
+
+/* ================= BACKGROUND ================= */
 body {
   min-height: 100vh;
   background: radial-gradient(circle at top, #1e293b, #020617);
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   color: #ffffff;
 }
 
-/* Container */
+/* ================= CONTAINER ================= */
 .container {
+  width: 100%;
   padding: 20px;
+  display: flex;
+  justify-content: center;
 }
 
-/* Card */
+/* ================= CARD ================= */
 .card {
-  width: 380px;
-  padding: 35px 28px;
+  width: 100%;
+  max-width: 380px;
+  padding: 2rem 1.6rem;
   border-radius: 26px;
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(18px);
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
   text-align: center;
-  animation: fadeIn 1s ease;
+  animation: fadeIn 0.9s ease;
 }
 
-/* Title */
+/* ================= TITLE ================= */
 .card h1 {
-  font-size: 1.7rem;
+  font-size: clamp(1.3rem, 5vw, 1.7rem);
   font-weight: 700;
-  margin-bottom: 30px;
+  margin-bottom: 1.8rem;
   background: linear-gradient(90deg, #38bdf8, #22c55e);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Circle */
+/* ================= CIRCLE ================= */
 .circle {
-  width: 200px;
-  height: 200px;
+  width: min(200px, 65vw);
+  height: min(200px, 65vw);
   border-radius: 50%;
-  margin: 0 auto 25px auto;
+  margin: 0 auto 1.5rem auto;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #38bdf8;
   box-shadow:
-    0 0 35px rgba(56, 189, 248, 0.9),
-    0 0 70px rgba(56, 189, 248, 0.5);
+    0 0 35px rgba(56,189,248,0.9),
+    0 0 70px rgba(56,189,248,0.5);
   animation: float 4s ease-in-out infinite;
 }
 
-/* Percentage */
+/* ================= PERCENT ================= */
 .circle span {
-  font-size: 3rem;
+  font-size: clamp(2rem, 10vw, 3rem);
   font-weight: 700;
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  text-shadow: 0 0 12px rgba(255,255,255,0.6);
 }
 
-/* Distance */
+/* ================= TEXT ================= */
 #distance {
-  font-size: 1.05rem;
-  margin-top: 10px;
+  font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+  margin-top: 0.5rem;
   color: #cbd5f5;
 }
 
-/* Status */
 .status {
-  margin-top: 14px;
-  font-size: 1.25rem;
+  margin-top: 0.8rem;
+  font-size: clamp(1rem, 4vw, 1.25rem);
   font-weight: 600;
   text-shadow: 0 0 10px currentColor;
 }
 
-/* Last Updated */
 .last-updated {
-  margin-top: 8px;
-  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  font-size: clamp(0.75rem, 3vw, 0.85rem);
   color: #94a3b8;
   letter-spacing: 0.4px;
 }
 
-/* Animations */
+/* ================= ANIMATIONS ================= */
 @keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(25px);
   }
   to {
     opacity: 1;
@@ -112,18 +122,13 @@ body {
   }
 }
 
-/* Mobile */
-@media (max-width: 420px) {
+/* ================= SMALL PHONES ================= */
+@media (max-width: 360px) {
   .card {
-    width: 100%;
+    padding: 1.5rem 1.2rem;
   }
 
   .circle {
-    width: 170px;
-    height: 170px;
-  }
-
-  .circle span {
-    font-size: 2.4rem;
+    margin-bottom: 1.2rem;
   }
 }
