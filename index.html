@@ -1,28 +1,34 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="UTF-8" />
     <title>Smart Bin Dashboard</title>
+
+    <!-- Link CSS -->
     <link rel="stylesheet" href="style.css" />
 
     <!-- Firebase v8 -->
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
   </head>
+
   <body>
     <div class="container">
       <div class="card">
         <h1>🗑 Smart Dustbin Monitor</h1>
 
         <div class="circle" id="circle">
-  <span id="percent">0%</span>
-</div>
+          <span id="percent">0%</span>
+        </div>
 
         <h2 id="distance">Distance: -- cm</h2>
         <h2 id="status" class="status">Status: --</h2>
+        <h3 id="lastUpdated" class="last-updated">Last updated: --</h3>
       </div>
     </div>
 
     <script>
+      /* Firebase Config */
       var firebaseConfig = {
         apiKey: "AIzaSyCUf1d5CaL0FIuFJSzjuWdUI5eMx9Ov5wg",
         databaseURL:
@@ -31,6 +37,7 @@
       };
 
       firebase.initializeApp(firebaseConfig);
+
       var db = firebase.database();
       var binRef = db.ref("bin");
 
@@ -42,12 +49,13 @@
         const percent = data.fill_percent;
         const statusText = data.status;
 
-        // Update text
+        /* Update distance */
         document.getElementById("distance").innerText =
           "Distance: " +
           (distance !== null ? distance.toFixed(2) : "--") +
           " cm";
 
+        /* Update percentage */
         document.getElementById("percent").innerText =
           percent !== null ? percent.toFixed(0) + "%" : "--";
 
@@ -56,20 +64,31 @@
 
         statusEl.innerText = "Status: " + statusText;
 
-        // Color logic (matches ESP32 thresholds)
+        /* Color logic */
         if (percent >= 95) {
-          circle.style.background = "#e74c3c"; // Red
-          statusEl.style.color = "#e74c3c";
+          circle.style.background = "#ef4444"; // Red
+          statusEl.style.color = "#ef4444";
         } else if (percent >= 35 && percent <= 55) {
-          circle.style.background = "#f1c40f"; // Yellow
-          statusEl.style.color = "#f1c40f";
+          circle.style.background = "#facc15"; // Yellow
+          statusEl.style.color = "#facc15";
         } else if (percent <= 15) {
-          circle.style.background = "#2ecc71"; // Green
-          statusEl.style.color = "#2ecc71";
+          circle.style.background = "#22c55e"; // Green
+          statusEl.style.color = "#22c55e";
         } else {
-          circle.style.background = "#3498db"; // Blue (Intermediate)
-          statusEl.style.color = "#3498db";
+          circle.style.background = "#38bdf8"; // Blue
+          statusEl.style.color = "#38bdf8";
         }
+
+        /* Last updated time */
+        const now = new Date();
+        const timeString = now.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+
+        document.getElementById("lastUpdated").innerText =
+          "Last updated: " + timeString;
       });
     </script>
   </body>
