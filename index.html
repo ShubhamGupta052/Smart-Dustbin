@@ -1,95 +1,95 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Smart Bin Dashboard</title>
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Bin Dashboard</title>
 
-    <!-- Link CSS -->
-    <link rel="stylesheet" href="design.css" />
+  <!-- 🔥 MOST IMPORTANT FOR MOBILE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Firebase v8 -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
-  </head>
+  <!-- CSS -->
+  <link rel="stylesheet" href="design.css" />
 
-  <body>
-    <div class="container">
-      <div class="card">
-        <h1>🗑 Smart Dustbin Monitor</h1>
+  <!-- Firebase v8 -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+</head>
 
-        <div class="circle" id="circle">
-          <span id="percent">0%</span>
-        </div>
+<body>
+  <div class="container">
+    <div class="card">
 
-        <h2 id="distance">Distance: -- cm</h2>
-        <h2 id="status" class="status">Status: --</h2>
-        <h3 id="lastUpdated" class="last-updated">Last updated: --</h3>
+      <h1>🗑 Smart Dustbin Monitor</h1>
+
+      <div class="circle" id="circle">
+        <span id="percent">0%</span>
       </div>
+
+      <h2 id="distance">Distance: -- cm</h2>
+      <h2 id="status" class="status">Status: --</h2>
+      <h3 id="lastUpdated" class="last-updated">Last updated: --</h3>
+
     </div>
+  </div>
 
-    <script>
-      /* Firebase Config */
-      var firebaseConfig = {
-        apiKey: "AIzaSyCUf1d5CaL0FIuFJSzjuWdUI5eMx9Ov5wg",
-        databaseURL:
-          "https://dustbin-web-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "dustbin-web",
-      };
+  <script>
+    var firebaseConfig = {
+      apiKey: "AIzaSyCUf1d5CaL0FIuFJSzjuWdUI5eMx9Ov5wg",
+      databaseURL:
+        "https://dustbin-web-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "dustbin-web",
+    };
 
-      firebase.initializeApp(firebaseConfig);
+    firebase.initializeApp(firebaseConfig);
 
-      var db = firebase.database();
-      var binRef = db.ref("bin");
+    var db = firebase.database();
+    var binRef = db.ref("bin");
 
-      binRef.on("value", function (snapshot) {
-        var data = snapshot.val();
-        if (!data) return;
+    binRef.on("value", function (snapshot) {
+      var data = snapshot.val();
+      if (!data) return;
 
-        const distance = data.distance_cm;
-        const percent = data.fill_percent;
-        const statusText = data.status;
+      const distance = data.distance_cm;
+      const percent = data.fill_percent;
+      const statusText = data.status;
 
-        /* Update distance */
-        document.getElementById("distance").innerText =
-          "Distance: " +
-          (distance !== null ? distance.toFixed(2) : "--") +
-          " cm";
+      document.getElementById("distance").innerText =
+        "Distance: " +
+        (distance !== null ? distance.toFixed(2) : "--") +
+        " cm";
 
-        /* Update percentage */
-        document.getElementById("percent").innerText =
-          percent !== null ? percent.toFixed(0) + "%" : "--";
+      document.getElementById("percent").innerText =
+        percent !== null ? percent.toFixed(0) + "%" : "--";
 
-        const statusEl = document.getElementById("status");
-        const circle = document.getElementById("circle");
+      const statusEl = document.getElementById("status");
+      const circle = document.getElementById("circle");
 
-        statusEl.innerText = "Status: " + statusText;
+      statusEl.innerText = "Status: " + statusText;
 
-        /* Color logic */
-        if (percent >= 95) {
-          circle.style.background = "#ef4444"; // Red
-          statusEl.style.color = "#ef4444";
-        } else if (percent >= 35 && percent <= 55) {
-          circle.style.background = "#facc15"; // Yellow
-          statusEl.style.color = "#facc15";
-        } else if (percent <= 15) {
-          circle.style.background = "#22c55e"; // Green
-          statusEl.style.color = "#22c55e";
-        } else {
-          circle.style.background = "#38bdf8"; // Blue
-          statusEl.style.color = "#38bdf8";
-        }
+      if (percent >= 95) {
+        circle.style.background = "#ef4444";
+        statusEl.style.color = "#ef4444";
+      } else if (percent >= 35 && percent <= 55) {
+        circle.style.background = "#facc15";
+        statusEl.style.color = "#facc15";
+      } else if (percent <= 15) {
+        circle.style.background = "#22c55e";
+        statusEl.style.color = "#22c55e";
+      } else {
+        circle.style.background = "#38bdf8";
+        statusEl.style.color = "#38bdf8";
+      }
 
-        /* Last updated time */
-        const now = new Date();
-        const timeString = now.toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        });
-
-        document.getElementById("lastUpdated").innerText =
-          "Last updated: " + timeString;
+      const now = new Date();
+      const timeString = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
       });
-    </script>
-  </body>
+
+      document.getElementById("lastUpdated").innerText =
+        "Last updated: " + timeString;
+    });
+  </script>
+</body>
 </html>
