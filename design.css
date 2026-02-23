@@ -1,79 +1,129 @@
-body {
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap");
+
+* {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #141e30, #243b55);
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+/* Background */
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1e293b, #020617);
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  color: #ffffff;
 }
 
+/* Container */
 .container {
-  text-align: center;
+  padding: 20px;
 }
 
+/* Card */
 .card {
-  background: white;
-  padding: 40px;
-  border-radius: 20px;
-  width: 360px;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
-  animation: fadeIn 0.8s ease;
+  width: 380px;
+  padding: 35px 28px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  animation: fadeIn 1s ease;
 }
 
-h1 {
-  margin-bottom: 25px;
-  color: #333;
+/* Title */
+.card h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* 🔵 Animated Circle */
+/* Circle */
 .circle {
-  width: 160px;
-  height: 160px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
-  background: conic-gradient(#2ecc71 0deg, #e0e0e0 0deg);
+  margin: 0 auto 25px auto;
   display: flex;
-  justify-content: center;
   align-items: center;
-  margin: 25px auto;
-  position: relative;
-  transition: background 0.8s ease;
+  justify-content: center;
+  background: #38bdf8;
+  box-shadow:
+    0 0 35px rgba(56, 189, 248, 0.9),
+    0 0 70px rgba(56, 189, 248, 0.5);
+  animation: float 4s ease-in-out infinite;
 }
 
-/* Inner white circle */
-.circle::before {
-  content: "";
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  background: white;
-  border-radius: 50%;
-}
-
+/* Percentage */
 .circle span {
-  position: relative;
-  font-size: 28px;
-  font-weight: bold;
-  color: #333;
+  font-size: 3rem;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
 }
 
-h2 {
-  margin: 10px 0;
-  color: #444;
+/* Distance */
+#distance {
+  font-size: 1.05rem;
+  margin-top: 10px;
+  color: #cbd5f5;
 }
 
+/* Status */
 .status {
-  font-weight: bold;
+  margin-top: 14px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-shadow: 0 0 10px currentColor;
 }
 
-/* Fade animation */
+/* Last Updated */
+.last-updated {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  letter-spacing: 0.4px;
+}
+
+/* Animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Mobile */
+@media (max-width: 420px) {
+  .card {
+    width: 100%;
+  }
+
+  .circle {
+    width: 170px;
+    height: 170px;
+  }
+
+  .circle span {
+    font-size: 2.4rem;
   }
 }
