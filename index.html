@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <title>Smart Bin Dashboard</title>
 
-  <!-- 🔥 MOST IMPORTANT FOR MOBILE -->
+  <!-- Mobile support -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- CSS -->
+  <!-- Your CSS -->
   <link rel="stylesheet" href="design.css" />
 
   <!-- Firebase v8 -->
@@ -25,14 +25,15 @@
         <span id="percent">0%</span>
       </div>
 
-      <h2 id="distance">Distance: -- cm</h2>
-      <h2 id="status" class="status">Status: --</h2>
-      <h3 id="lastUpdated" class="last-updated">Last updated: --</h3>
+      <div id="distance">Distance: -- cm</div>
+      <div id="status" class="status">Status: --</div>
+      <div id="lastUpdated" class="last-updated">Last updated: --</div>
 
     </div>
   </div>
 
   <script>
+    /* ---------------- FIREBASE CONFIG ---------------- */
     var firebaseConfig = {
       apiKey: "AIzaSyCUf1d5CaL0FIuFJSzjuWdUI5eMx9Ov5wg",
       databaseURL:
@@ -45,50 +46,59 @@
     var db = firebase.database();
     var binRef = db.ref("bin");
 
+    /* ---------------- REALTIME LISTENER ---------------- */
     binRef.on("value", function (snapshot) {
       var data = snapshot.val();
       if (!data) return;
 
       const distance = data.distance_cm;
-      const percent = data.fill_percent;
+      const percentRaw = data.fill_percent;
       const statusText = data.status;
+      const lastUpdated = data.last_updated; // UNIX time from ESP32
 
+      /* ---- Distance ---- */
       document.getElementById("distance").innerText =
         "Distance: " +
         (distance !== null ? distance.toFixed(2) : "--") +
         " cm";
 
+      /* ---- Percentage ---- */
+      const percent = Math.min(100, Math.max(0, percentRaw || 0));
       document.getElementById("percent").innerText =
-        percent !== null ? percent.toFixed(0) + "%" : "--";
+        percent.toFixed(0) + "%";
 
-      const statusEl = document.getElementById("status");
       const circle = document.getElementById("circle");
+      const statusEl = document.getElementById("status");
 
       statusEl.innerText = "Status: " + statusText;
 
-      if (percent >= 95) {
-        circle.style.background = "#ef4444";
-        statusEl.style.color = "#ef4444";
-      } else if (percent >= 35 && percent <= 55) {
-        circle.style.background = "#facc15";
-        statusEl.style.color = "#facc15";
-      } else if (percent <= 15) {
-        circle.style.background = "#22c55e";
-        statusEl.style.color = "#22c55e";
+      /* ---- Color + Glow Logic ---- */
+      let color = "#38bdf8"; // default blue
+
+      if (percent >= 95) color = "#ef4444";        // Red
+      else if (percent >= 35 && percent <= 55) color = "#facc15"; // Yellow
+      else if (percent <= 15) color = "#22c55e";   // Green
+
+      const degrees = percent * 3.6;
+
+      /* ---- Animated Circular Fill ---- */
+      circle.style.background =
+        `conic-gradient(${color} ${degrees}deg, rgba(255,255,255,0.08) ${degrees}deg)`;
+
+      circle.style.boxShadow =
+        `0 0 35px ${color}, 0 0 70px ${color}80`;
+
+      statusEl.style.color = color;
+
+      /* ---- Last Updated (ESP32 TIME) ---- */
+      if (lastUpdated) {
+        const date = new Date(lastUpdated * 1000);
+        document.getElementById("lastUpdated").innerText =
+          "Last updated: " + date.toLocaleString();
       } else {
-        circle.style.background = "#38bdf8";
-        statusEl.style.color = "#38bdf8";
+        document.getElementById("lastUpdated").innerText =
+          "Last updated: --";
       }
-
-      const now = new Date();
-      const timeString = now.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-
-      document.getElementById("lastUpdated").innerText =
-        "Last updated: " + timeString;
     });
   </script>
 </body>
