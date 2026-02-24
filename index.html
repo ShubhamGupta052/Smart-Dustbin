@@ -7,7 +7,7 @@
   <!-- Mobile support -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Your CSS -->
+  <!-- Your existing CSS -->
   <link rel="stylesheet" href="design.css" />
 
   <!-- Firebase v8 -->
@@ -33,7 +33,7 @@
   </div>
 
   <script>
-    /* ---------------- FIREBASE CONFIG ---------------- */
+    /* ---------- FIREBASE CONFIG ---------- */
     var firebaseConfig = {
       apiKey: "AIzaSyCUf1d5CaL0FIuFJSzjuWdUI5eMx9Ov5wg",
       databaseURL:
@@ -46,7 +46,7 @@
     var db = firebase.database();
     var binRef = db.ref("bin");
 
-    /* ---------------- REALTIME LISTENER ---------------- */
+    /* ---------- REALTIME LISTENER ---------- */
     binRef.on("value", function (snapshot) {
       var data = snapshot.val();
       if (!data) return;
@@ -54,7 +54,7 @@
       const distance = data.distance_cm;
       const percentRaw = data.fill_percent;
       const statusText = data.status;
-      const lastUpdated = data.last_updated; // UNIX time from ESP32
+      const lastUpdated = data.last_updated; // UNIX timestamp
 
       /* ---- Distance ---- */
       document.getElementById("distance").innerText =
@@ -72,16 +72,16 @@
 
       statusEl.innerText = "Status: " + statusText;
 
-      /* ---- Color + Glow Logic ---- */
-      let color = "#38bdf8"; // default blue
+      /* ---- Color Logic ---- */
+      let color = "#38bdf8"; // blue (default)
 
-      if (percent >= 95) color = "#ef4444";        // Red
-      else if (percent >= 35 && percent <= 55) color = "#facc15"; // Yellow
-      else if (percent <= 15) color = "#22c55e";   // Green
-
-      const degrees = percent * 3.6;
+      if (percent >= 95) color = "#ef4444";        // red
+      else if (percent >= 35 && percent <= 55) color = "#facc15"; // yellow
+      else if (percent <= 15) color = "#22c55e";   // green
 
       /* ---- Animated Circular Fill ---- */
+      const degrees = percent * 3.6;
+
       circle.style.background =
         `conic-gradient(${color} ${degrees}deg, rgba(255,255,255,0.08) ${degrees}deg)`;
 
@@ -90,11 +90,18 @@
 
       statusEl.style.color = color;
 
-      /* ---- Last Updated (ESP32 TIME) ---- */
+      /* ---- LAST UPDATED (TIME ONLY) ---- */
       if (lastUpdated) {
         const date = new Date(lastUpdated * 1000);
+
+        const timeOnly = date.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+
         document.getElementById("lastUpdated").innerText =
-          "Last updated: " + date.toLocaleString();
+          "Last updated: " + timeOnly;
       } else {
         document.getElementById("lastUpdated").innerText =
           "Last updated: --";
