@@ -10,7 +10,7 @@ An IoT-based smart dustbin system that monitors the **dustbin fill level and smo
 
 <!-- Replace `images/smart-dustbin.jpg` with your image path -->
 
-![Smart Dustbin Monitor](images/smart-dustbin.jpg)
+![Smart Dustbin Monitor](images/smart-dustbin.png)
 
 ### 🔌 Circuit & Connections
 
