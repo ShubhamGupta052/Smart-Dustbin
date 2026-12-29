@@ -6,7 +6,6 @@ An IoT-based smart dustbin system that monitors the **dustbin fill level and smo
 
 ### 🗑️ Actual Project
 
-> **Add your actual project image here**
 
 <!-- Replace `images/smart-dustbin.jpg` with your image path -->
 
@@ -14,11 +13,10 @@ An IoT-based smart dustbin system that monitors the **dustbin fill level and smo
 
 ### 🔌 Circuit & Connections
 
-> **Add your circuit/connection diagram here**
 
 <!-- Replace `images/circuit-diagram.png` with your connection diagram -->
 
-![Circuit and Connections](images/circuit-diagram.png)
+![Circuit and Connections](images/circuit-diagram.jpg)
 
 ---
 
